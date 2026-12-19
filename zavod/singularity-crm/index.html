@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>SINGULARITY · ролики</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080d;--card:#10121b;--ink:#eef1f8;--mute:#9aa1b5;--or:#ff8a3d;--or2:#ffc08a;--cy:#5be1ff;--line:rgba(120,140,200,.18);--ok:#7fe0a2;--red:#ff7f74}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:500 14.5px/1.45 Manrope,sans-serif;background:
+radial-gradient(900px 500px at 85% -10%,rgba(255,138,61,.16),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(91,225,255,.08),transparent 60%),var(--bg);min-height:100vh}
+main{max-width:1300px;margin:0 auto;padding:30px 16px 80px}
+h1{font:700 34px/1.1 Unbounded,sans-serif;margin:0 0 8px;letter-spacing:.5px;background:linear-gradient(90deg,var(--or2),var(--or) 45%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);max-width:900px;margin:0 0 16px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(7,8,13,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:7px}
+.chip{font:700 13.5px Manrope,sans-serif;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:22px;padding:7px 13px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--or)}.chip.on{background:var(--or);color:#140b04;border-color:var(--or)}.chip em{font-style:normal;opacity:.7;margin-left:4px}
+.row{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px 14px;margin-bottom:14px;animation:up .4s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.row h3{margin:0;font:700 18px Unbounded,sans-serif}.row header span{color:var(--mute);font-size:13px}.row header .id{font:700 12px Manrope;color:var(--cy);border:1px solid rgba(91,225,255,.35);border-radius:6px;padding:2px 6px}
+.bls{display:flex;gap:12px;align-items:stretch}
+.bl{width:210px;flex:0 0 210px;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:8px;background:rgba(0,0,0,.25)}
+.bl.cur{border-color:var(--or);box-shadow:0 0 0 1px rgba(255,138,61,.3),0 10px 34px rgba(255,138,61,.12)}
+.bl h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mute);display:flex;gap:7px;align-items:center}
+.bl h4 b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,138,61,.18);color:var(--or);font-size:12px}
+.bl.done h4 b{background:var(--ok);color:#0c1d13}
+.bl video{width:100%;aspect-ratio:9/16;display:block;background:#000;border-radius:10px;object-fit:cover}
+.pust{flex:1;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;border:1px dashed var(--line);border-radius:10px;min-height:120px;padding:10px}
+.mt{margin:0;font-size:12.5px;color:var(--mute)}.mt b{color:var(--ink)}
+.q{font-size:12.5px;margin:0}.q.ok{color:var(--ok)}.q.wip{color:var(--or2)}
+.bt{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.bl:not(.cur) .bt button{display:none}
+.bt button{font:800 13px/1.25 Manrope,sans-serif;border-radius:10px;padding:10px 8px;cursor:pointer;border:0}
+.bt .ok{color:#140b04;background:linear-gradient(90deg,var(--or),var(--or2));box-shadow:0 6px 18px rgba(255,138,61,.25)}
+.bt .no{color:var(--red);background:transparent;border:1px solid rgba(255,127,116,.35);padding:7px}
+.bt button:disabled{opacity:.5;cursor:wait}.yes{font-size:12.5px;color:var(--ok);font-weight:700}
+.pubs{display:flex;flex-direction:column;gap:8px;font-size:13px}.pubs div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.stat{flex:1 1 220px;min-width:200px;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;border:1px solid var(--line);background:rgba(91,225,255,.04)}
+.stat .big{font:700 17px/1.3 Unbounded,sans-serif}.stat .sub{color:var(--mute);font-size:13px}.stat .nx{font-size:12.5px;color:var(--mute)}.stat .nx b{color:var(--ink)}
+.stat[data-g="me"]{background:rgba(255,138,61,.1);border-color:var(--or)}.stat[data-g="me"] .big{color:var(--or2)}
+.stat[data-g="claude"] .big{color:var(--cy)}.stat[data-g="ready"],.stat[data-g="pub"]{background:rgba(127,224,162,.07);border-color:rgba(127,224,162,.4)}
+.stat[data-g="ready"] .big,.stat[data-g="pub"] .big{color:var(--ok)}.stat[data-g="brak"]{border-color:rgba(255,127,116,.45)}.stat[data-g="brak"] .big{color:var(--red)}
+.undo{align-self:flex-start;font:700 12.5px Manrope;color:var(--mute);background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+.err{color:var(--red);font-size:12.5px}.empty{color:var(--mute);padding:40px 0;text-align:center;display:none}
+@media(max-width:760px){h1{font-size:26px}.bls{flex-wrap:wrap}.bl{flex:1 1 calc(50% - 6px);width:auto}.stat{flex-basis:100%;order:-1}}
+</style></head><body><main>
+<h1>SINGULARITY · ролики</h1>
+<p class="lead">Один ролик, одна плашка. Этапы слева направо: русский, английский, публикация. Текущий этап в оранжевой рамке, под ним кнопка. Справа статус и что дальше. Нажал «Одобряю», я делаю следующий шаг сам. «Забраковать» просит коротко написать, что не так.</p>
+<div class="bar">
+<button class="chip" data-f="me">Ждут тебя<em></em></button>
+<button class="chip" data-f="claude">В работе<em></em></button>
+<button class="chip" data-f="ready">Готовы к публикации<em></em></button>
+<button class="chip" data-f="pub">Выложены<em></em></button>
+<button class="chip" data-f="all">Все<em></em></button>
+<button class="chip" data-f="brak">Брак<em></em></button>
+</div>
+<div id="rows"></div>
+<p class="empty" id="empty">Здесь пока пусто</p>
+</main>
+<script>
+const DATA={"roliki": [{"id": "S1", "vyp": 1, "title": "Starship: башня поймала корабль", "ru": {"file": "../singularity-vse/v/S1.mp4", "ver": "v10", "qc": "прошёл", "qc_txt": "Прошёл контроль качества"}, "en": {}, "pub": {}, "note": ""}, {"id": "S2", "vyp": 1, "title": "Свиная почка у человека", "ru": {"file": "../singularity-vse/v/S2.mp4", "ver": "v10", "qc": "правка", "qc_txt": "2 огреха: закрытый рот на «Мало» (74,8 с) и ещё один, ждёт правки"}, "en": {}, "pub": {}, "note": ""}, {"id": "S3", "vyp": 1, "title": "Бои роботов", "ru": {"file": "../singularity-vse/v/S3.mp4", "ver": "v14", "qc": "прошёл", "qc_txt": "Прошёл 19.12, 0 замечаний: Нова с 1 с, мигание убрано"}, "en": {}, "pub": {}, "note": ""}, {"id": "S4", "vyp": 2, "title": "Телескоп Roman", "ru": {"file": "../singularity-vse/v/S4.mp4", "ver": "v3", "qc": "прошёл", "ok": true, "bot": true, "qc_txt": "Одобрен 18.12, эталон, лежит в боте"}, "en": {"file": "../singularity-vse/v/EN1.mp4", "ver": "v1", "qc": "прошёл", "rounds": "2 → 2 → 0", "p5": "8/10, 1 место править", "qc_txt": "Перевод 3 раунда, видео 0 замечаний"}, "pub": {}, "note": ""}, {"id": "S5", "vyp": 2, "title": "Робот берёт кровь", "ru": {"file": "../singularity-vse/v/S5.mp4", "ver": "v4", "qc": "прошёл", "ok": true, "bot": true, "qc_txt": "Одобрен 18.12, лежит в боте"}, "en": {"qc": "правка", "rounds": "7 → 2 → 3", "qc_txt": "Перевод не прошёл за 3 раунда, разбираю"}, "pub": {}, "note": ""}, {"id": "S6", "vyp": 2, "title": "Лютые волки", "ru": {"file": "../singularity-vse/v/S6.mp4", "ver": "v4", "qc": "прошёл", "ok": true, "bot": true, "qc_txt": "Одобрен 18.12, лежит в боте"}, "en": {"file": "../singularity-vse/v/EN3.mp4", "ver": "v2", "qc": "прошёл", "rounds": "4 → 1 → 0", "p5": "8/10, чисто", "qc_txt": "Видео v1 брак 8, v2 прошёл с 0"}, "pub": {}, "note": ""}, {"id": "S7", "vyp": 3, "title": "Погрузчик на двух колёсах", "ru": {"file": "../singularity-vse/v/S7.mp4", "ver": "v3", "qc": "прошёл", "ok": true, "bot": true, "qc_txt": "Одобрен 18.12, лежит в боте"}, "en": {"file": "../singularity-vse/v/EN2.mp4", "ver": "v2", "qc": "прошёл", "rounds": "5 → 1 → 0", "p5": "8/10, 2 места править", "qc_txt": "Видео v1 брак, v2 прошёл"}, "pub": {}, "note": ""}, {"id": "S8", "vyp": 3, "title": "GTA силой мысли", "ru": {"file": "../singularity-vse/v/S8.mp4", "ver": "v3", "qc": "прошёл", "ok": true, "bot": true, "qc_txt": "Одобрен 18.12, лежит в боте"}, "en": {"file": "../singularity-vse/v/EN4.mp4", "ver": "v3", "qc": "прошёл", "rounds": "3 → 0", "p5": "8/10, 1 место править", "qc_txt": "Видео v3 прошёл с 0"}, "pub": {}, "note": ""}, {"id": "S9", "vyp": 3, "title": "Съедобный робот", "ru": {"file": "../singularity-vse/v/S9.mp4", "ver": "v3", "qc": "прошёл", "ok": true, "bot": true, "qc_txt": "Одобрен 18.12, эталон, лежит в боте"}, "en": {"qc": "правка", "p5": "8/10, чисто", "qc_txt": "Видео v3: 2 замечания, правка упала на лимите, доделаю"}, "pub": {}, "note": ""}, {"id": "T1", "vyp": 4, "title": "Черепаха Джонатан, 194 года", "ru": {"file": "../singularity-vse/v/T1.mp4", "ver": "v1", "qc": "правка", "qc_txt": "Первый с эмоциями. v1: 4 замечания (2 факта, 2 картинка), делается v2"}, "en": {}, "pub": {}, "note": ""}, {"id": "V4N1", "vyp": 4, "title": "Кошелёк Сатоши ожил", "ru": {"qc": "монтаж", "qc_txt": "Продюсер и монтаж, запущено 19.12 17:23"}, "en": {}, "pub": {}, "note": ""}, {"id": "V4N3", "vyp": 4, "title": "Украденное колесо лунохода", "ru": {"qc": "монтаж", "qc_txt": "Продюсер и монтаж, запущено 19.12 17:23"}, "en": {}, "pub": {}, "note": ""}, {"id": "V5N1", "vyp": 5, "title": "Робот-собака прошла Альпы", "ru": {"qc": "монтаж", "qc_txt": "Продюсер и монтаж, запущено 19.12 17:23"}, "en": {}, "pub": {}, "note": ""}, {"id": "V5N2", "vyp": 5, "title": "Такси Tesla без руля", "ru": {"qc": "монтаж", "qc_txt": "Продюсер и монтаж, запущено 19.12 17:23"}, "en": {}, "pub": {}, "note": ""}, {"id": "V5N3", "vyp": 5, "title": "Шрифт, который не прочитает бот", "ru": {"qc": "монтаж", "qc_txt": "Продюсер и монтаж, запущено 19.12 17:23"}, "en": {}, "pub": {}, "note": ""}]};
+const API={url:'https://svezhiy-vzdoh.ru/sg-api/',key:''};
+{const m=location.hash.match(/k=([\w-]+)/);if(m){localStorage.setItem('sgc_k',m[1]);history.replaceState(null,'',location.pathname)}API.key=localStorage.getItem('sgc_k')||''}
+let AK={},F=localStorage.getItem('sgc_f')||'me';const STAY=new Set();
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dt(s){const d=new Date(s);return isNaN(d)?'':d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+const vid=f=>f?`<video controls playsinline preload="metadata" src="${esc(f)}#t=0.6"></video>`:'';
+const RANK={me:0,claude:1,ready:2,pub:3,brak:4};
+function state(r){
+  const a=AK[r.id]||{},ru=r.ru,en=r.en;
+  const ruOk=ru.ok||a.ok_ru,enOk=en.ok||a.ok_en,pubd=(r.pub.ru||r.pub.en);
+  if(a.brak){const e=a.brak.etap;return{g:e==1?'brak':'claude',big:e==1?'Русский забракован: переделываю':'Перевод забракован: переделываю',sub:'«'+(a.brak.text||'без текста')+'» · '+dt(a.brak.at),nx:'Сделаю новую версию, плашка вернётся к тебе',cur:0,undo:1,brak:1}}
+  if(pubd)return{g:'pub',big:'Выложен',sub:[r.pub.ru&&'RU '+r.pub.ru,r.pub.en&&'EN '+r.pub.en].filter(Boolean).join(' · '),cur:0};
+  if(!ru.file||ru.qc!=='прошёл')return{g:'claude',big:ru.qc==='правка'?'Правлю русский':'Монтаж и проверка',sub:ru.qc_txt||'',nx:'Пройдёт проверку, попадёт к тебе',cur:0};
+  if(!ruOk)return{g:'me',big:'Русский готов: посмотри',sub:ru.qc_txt||'',nx:'<b>Твой шаг:</b> одобрить или забраковать',cur:1};
+  if(!en.file||en.qc!=='прошёл')return{g:'claude',big:en.qc==='правка'?'Правлю английский':'Перевожу на английский',sub:en.qc_txt||'Русский одобрен '+(a.ok_ru?dt(a.ok_ru.at):''),nx:'Перевод проверяют 4 проверщика и американский ведущий',cur:0};
+  if(!enOk)return{g:'me',big:'Английский готов: проверь перевод',sub:en.qc_txt||'',nx:'<b>Твой шаг:</b> перевод ок, отправить в бот',cur:2};
+  return{g:'ready',big:'Готов к публикации',sub:(ru.bot?'RU в боте':'RU отправлю в бот')+' · '+(en.bot?'EN в боте':'EN отправлю в бот'+(a.ok_en?' (нажато '+dt(a.ok_en.at)+')':'')),nx:'Время выхода ставишь кнопкой в боте',cur:3};
+}
+function card(r){
+  const ru=r.ru,en=r.en,q=(o)=>o.qc?`<p class="q ${o.qc==='прошёл'?'ok':'wip'}">${o.qc==='прошёл'?'✓ проверка пройдена':'⏳ '+esc(o.qc)}${o.ver?' · '+esc(o.ver):''}</p>`:'';
+  const b1=ru.file?vid(ru.file)+q(ru)+`<p class="mt">${esc(ru.qc_txt||'')}</p>`:`<div class="pust">${esc(ru.qc_txt||'Монтаж')}</div>`;
+  const b2=en.file?vid(en.file)+q(en)+(en.rounds?`<p class="mt">Перевод, серьёзных замечаний по раундам: <b>${esc(en.rounds)}</b></p>`:'')+(en.p5?`<p class="mt">Живость речи: <b>${esc(en.p5)}</b></p>`:''):`<div class="pust">${esc(en.qc_txt||'Появится после одобрения русского')}</div>`;
+  const b3=`<div class="pubs"><div><span>🇷🇺 RU</span><span>${r.pub.ru?'выложен':ru.bot?'в боте':'нет'}</span></div><div><span>🇬🇧 EN</span><span>${r.pub.en?'выложен':en.bot?'в боте':'нет'}</span></div></div><p class="mt">Выкладка прямо отсюда появится, когда подключим аккаунты SINGULARITY в Instagram и YouTube</p>`;
+  const bt=(n,act,label)=>`<div class="bt">${act?`<button class="ok" data-act="${act}">${label}</button>`:''}<button class="no" data-act="brak" data-etap="${n}">Забраковать</button></div>`;
+  const el=document.createElement('article');el.className='row';el.dataset.id=r.id;
+  el.innerHTML=`<header><span class="id">${esc(r.id)}</span><h3>${esc(r.title)}</h3><span>Выпуск ${esc(r.vyp)}</span></header>
+  <div class="bls"><section class="bl" data-b="1"><h4><b>1</b>Русский</h4>${b1}${bt(1,'ok_ru','Одобряю, переводить на английский')}</section>
+  <section class="bl" data-b="2"><h4><b>2</b>Английский</h4>${b2}${bt(2,'ok_en','Перевод ок, отправить в бот')}</section>
+  <section class="bl" data-b="3"><h4><b>3</b>Публикация</h4>${b3}</section>
+  <aside class="stat"><div class="big"></div><div class="sub"></div><div class="nx"></div><button class="undo" hidden>Отменить брак</button></aside></div>`;
+  el.querySelectorAll('.bt button').forEach(b=>b.onclick=()=>act(el,r,b));
+  el.querySelector('.undo').onclick=e=>act(el,r,e.target);
+  return el;
+}
+const box=document.getElementById('rows');const EL=DATA.roliki.map(r=>{const e=card(r);e._r=r;return e});
+function paint(el){const r=el._r,s=state(r),st=el.querySelector('.stat'),a=AK[r.id]||{};el._s=s;st.dataset.g=s.g;
+  st.querySelector('.big').textContent=s.big;st.querySelector('.sub').textContent=s.sub||'';st.querySelector('.nx').innerHTML=s.nx||'';st.querySelector('.undo').hidden=!s.undo;
+  el.querySelectorAll('.bl').forEach(b=>{const n=+b.dataset.b;b.classList.toggle('cur',n===s.cur);
+    const ok=(n===1&&(r.ru.ok||a.ok_ru))||(n===2&&(r.en.ok||a.ok_en))||(n===3&&(r.pub.ru||r.pub.en));b.classList.toggle('done',!!ok);
+    const y=b.querySelector('.yes');if(ok&&!y&&n<3)b.querySelector('.bt').insertAdjacentHTML('afterbegin','<div class="yes">✓ '+(n===1?'Русский одобрен':'Перевод одобрен')+'</div>');});}
+const FIL={me:s=>s.g==='me',claude:s=>s.g==='claude',ready:s=>s.g==='ready',pub:s=>s.g==='pub',all:s=>s.g!=='brak',brak:s=>!!s.brak};
+function draw(){EL.forEach(paint);
+  EL.sort((x,y)=>RANK[x._s.g]-RANK[y._s.g]||y._r.vyp-x._r.vyp).forEach(e=>box.appendChild(e));
+  let n=0;EL.forEach(e=>{const v=FIL[F](e._s)||STAY.has(e);e.style.display=v?'':'none';if(v)n++});
+  document.querySelectorAll('[data-f]').forEach(b=>{b.classList.toggle('on',b.dataset.f===F);b.querySelector('em').textContent=EL.filter(e=>FIL[b.dataset.f](e._s)).length});
+  document.getElementById('empty').style.display=n?'none':'block';localStorage.setItem('sgc_f',F);}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F=b.dataset.f;STAY.clear();draw()});
+async function act(el,r,b){
+  let body={id:r.id,act:b.dataset.act||'unbrak',by:'сайт'};
+  if(body.act==='brak'){const t=prompt('Что не так? Коротко, я переделаю');if(t===null)return;body.text=t;body.etap=+b.dataset.etap}
+  if(!API.key){b.parentNode.insertAdjacentHTML('beforeend','<div class="err">Нет ключа: открой страницу по ссылке из чата</div>');return}
+  STAY.add(el);const all=el.querySelectorAll('button');all.forEach(x=>x.disabled=true);const t=b.textContent;b.textContent='Секунду…';el.querySelectorAll('.err').forEach(e=>e.remove());
+  try{const res=await fetch(API.url+'akt',{method:'POST',headers:{'X-Key':API.key,'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await res.json();
+    if(res.ok)AK=d.akty||{};else b.parentNode.insertAdjacentHTML('beforeend','<div class="err">Не вышло: '+esc(d.error||res.status)+'</div>');}
+  catch(e){b.parentNode.insertAdjacentHTML('beforeend','<div class="err">Нет связи с сервером, попробуй ещё раз</div>')}
+  b.textContent=t;all.forEach(x=>x.disabled=false);draw();}
+draw();
+if(API.key)fetch(API.url+'akty',{headers:{'X-Key':API.key},cache:'no-store'}).then(r=>r.json()).then(d=>{AK=d.akty||{};draw()}).catch(()=>{});
+</script></body></html>
