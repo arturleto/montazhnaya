@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SINGULARITY: оформление Instagram и YouTube</title>
+<style>
+body{margin:0;background:#f8ecd6;color:#2b1d14;font:17px/1.5 -apple-system,Helvetica,Arial,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:30px;margin:0 0 6px}h2{margin:40px 0 12px;font-size:22px;border-bottom:3px solid #2e968e;padding-bottom:6px}
+.sub{color:#6b5a4b;margin:0 0 10px}
+.av{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px #0001;text-align:center}
+.c img.r{width:100%;max-width:260px;border-radius:50%;display:block;margin:0 auto}
+.c img.s{width:44px;height:44px;border-radius:50%;margin:10px 4px 0;vertical-align:middle}
+.c img.b{width:100%;border-radius:10px}
+a.btn,button{display:inline-block;margin-top:10px;background:#2e968e;color:#fff;border:0;border-radius:24px;padding:9px 18px;font:600 15px sans-serif;text-decoration:none;cursor:pointer}
+pre{white-space:pre-wrap;background:#fff;border-radius:12px;padding:14px;font:15px/1.5 Menlo,monospace;margin:6px 0 0}
+.t{background:#fff;border-radius:16px;padding:14px;margin:14px 0;box-shadow:0 2px 10px #0001}
+.t b{display:block;margin-bottom:2px}
+.n{font-size:14px;color:#6b5a4b}
+@media(max-width:700px){.av{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<h1>SINGULARITY: оформление</h1>
+<p class="sub">Аватарка, шапка YouTube и тексты. Всё из наших картинок Новы и Ады, без генераций.</p>
+
+<h2>1. Аватарка (Instagram и YouTube)</h2>
+<p class="sub">Маленький кружок справа: так она выглядит в ленте и комментариях.</p>
+<div class="av">
+<div class="c"><img class="r" src="i/avatar_1_biryuza.jpg"><img class="s" src="i/avatar_1_biryuza.jpg"><br><b>Бирюза</b> (мой выбор: цвет шоу, видно издалека)<br><a class="btn" href="i/avatar_1_biryuza.jpg" download>Скачать</a></div>
+<div class="c"><img class="r" src="i/avatar_2_komiks.jpg"><img class="s" src="i/avatar_2_komiks.jpg"><br><b>Комикс</b><br><a class="btn" href="i/avatar_2_komiks.jpg" download>Скачать</a></div>
+<div class="c"><img class="r" src="i/avatar_3_kosmos.jpg"><img class="s" src="i/avatar_3_kosmos.jpg"><br><b>Космос</b><br><a class="btn" href="i/avatar_3_kosmos.jpg" download>Скачать</a></div>
+</div>
+
+<h2>2. Шапка YouTube</h2>
+<p class="sub">Размер 2560 на 1440. Надпись и лица девушек стоят в зоне, которую YouTube показывает на телефоне, ничего не обрежется.</p>
+<div class="c"><img class="b" src="i/yt_shapka_ru.jpg"><b>Русский канал</b><br><a class="btn" href="i/yt_shapka_ru.jpg" download>Скачать</a></div>
+<div class="c" style="margin-top:16px"><img class="b" src="i/yt_shapka_en.jpg"><b>Английский канал</b><br><a class="btn" href="i/yt_shapka_en.jpg" download>Скачать</a></div>
+
+<h2>3. Instagram @singularity_news</h2>
+<div class="t"><b>Имя (поле «Имя», по нему ищут)</b><pre id="ig1">SINGULARITY | News from the future</pre><button onclick="cp('ig1')">Скопировать</button></div>
+<div class="t"><b>Описание профиля, английский (аккаунт английский)</b><pre id="ig2">Nova and Ada tell you what people and robots invented today.
+Explained like you're hearing it for the first time.
+New episode every day 👇</pre><button onclick="cp('ig2')">Скопировать</button>
+<p class="n">По-русски это: «Нова и Ада рассказывают, что сегодня изобрели люди и роботы. Объясняем так, будто слышишь впервые. Новый выпуск каждый день 👇»</p></div>
+<div class="t"><b>Описание профиля, русский (если будет русский аккаунт)</b><pre id="ig3">Нова и Ада рассказывают, что сегодня изобрели люди и роботы.
+Объясняем так, будто слышишь впервые.
+Новый выпуск каждый день 👇</pre><button onclick="cp('ig3')">Скопировать</button></div>
+
+<h2>4. YouTube</h2>
+<div class="t"><b>Название канала</b><pre id="yt1">SINGULARITY</pre><button onclick="cp('yt1')">Скопировать</button>
+<p class="n">Адрес (handle): @singularity.news был свободен 19.12. Если заняли, то @singularity.show.</p></div>
+<div class="t"><b>Описание канала, русский</b><pre id="yt2">Мир меняется быстрее, чем успеваешь читать новости. Нова и Ада берут главное за день и рассказывают за минуту: что случилось, кто это сделал и что это меняет для тебя.
+
+Без заумных слов. С живыми кадрами. Иногда смешно, иногда немного страшно.
+
+Что здесь выходит:
+• короткие выпуски каждый день
+• роботы, космос, медицина, новые изобретения
+• коллекционная карточка в конце каждого видео, собери все
+
+Подпишись, завтра расскажем, что ещё придумали.</pre><button onclick="cp('yt2')">Скопировать</button></div>
+<div class="t"><b>Описание канала, английский</b><pre id="yt3">The world changes faster than you can read the news. Nova and Ada pick the biggest story of the day and explain it in a minute: what happened, who did it, and what it means for you.
+
+No jargon. Real footage. Sometimes funny, sometimes a little scary.
+
+What you'll find here:
+• short episodes every day
+• robots, space, medicine, new inventions
+• a collectible card at the end of every video. Collect them all
+
+Subscribe and see what they invent tomorrow.</pre><button onclick="cp('yt3')">Скопировать</button></div>
+<div class="t"><b>Ключевые слова канала (Настройки, Канал, Ключевые слова)</b><pre id="yt4">новости будущего, технологии, роботы, космос, изобретения, наука, future news, robots, technology, space, inventions</pre><button onclick="cp('yt4')">Скопировать</button></div>
+</div>
+<script>function cp(id){navigator.clipboard.writeText(document.getElementById(id).innerText);event.target.textContent='Скопировано'}</script>
+</body></html>
