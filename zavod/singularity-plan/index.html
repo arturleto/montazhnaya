@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SINGULARITY · первые зрители</title>
+<style>
+  :root { --bg:#0d1b22; --card:#13262f; --cream:#f4ead5; --orange:#e8743b; --mustard:#e0b23c; --teal:#2a7f7a; --muted:#9fb3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 20% 0%, #173540 0, var(--bg) 55%); color:var(--cream);
+         font:17px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:40px 20px 80px; }
+  .tag { color:var(--mustard); letter-spacing:.18em; font-size:13px; font-weight:700; }
+  h1 { font-size:40px; line-height:1.1; margin:8px 0 6px; }
+  .sub { color:var(--muted); margin:0 0 26px; }
+  .bar { height:10px; background:#0a151a; border-radius:6px; overflow:hidden; margin:10px 0 4px; }
+  .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--orange),var(--mustard)); transition:width .4s; }
+  .prog { color:var(--muted); font-size:14px; margin-bottom:30px; }
+  .goal { background:var(--card); border-left:4px solid var(--mustard); padding:14px 18px; border-radius:10px; margin-bottom:28px; }
+  .step { background:var(--card); border-radius:16px; padding:22px 22px 14px; margin:0 0 20px; border:1px solid #1d3742; }
+  .head { display:flex; gap:14px; align-items:center; margin-bottom:8px; }
+  .num { flex:none; width:42px; height:42px; border-radius:50%; background:var(--orange); color:#1a0d05; font-weight:800;
+         display:flex; align-items:center; justify-content:center; font-size:20px; }
+  h2 { margin:0; font-size:24px; }
+  .why { color:var(--muted); margin:0 0 12px; }
+  h3 { font-size:14px; letter-spacing:.12em; color:var(--mustard); margin:16px 0 6px; }
+  label { display:flex; gap:12px; align-items:flex-start; padding:8px 0; border-top:1px solid #1d3742; cursor:pointer; }
+  label:first-of-type { border-top:none; }
+  input[type=checkbox] { flex:none; width:22px; height:22px; margin-top:2px; accent-color:var(--teal); }
+  input:checked + span { color:var(--muted); text-decoration:line-through; }
+  .who { font-style:normal; font-size:12px; font-weight:700; padding:2px 8px; border-radius:20px; margin-left:6px; white-space:nowrap; }
+  .me { background:#244a52; color:#bfe6e2; } .art { background:#5a3415; color:#ffd2b0; }
+  .done { background:#1f4a2c; color:#b5efc4; }
+  .note { font-size:14px; color:var(--muted); margin-top:28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tag">SINGULARITY · ПЛАН</div>
+  <h1>Первые 30 зрителей</h1>
+  <p class="sub">Бесплатно, без рекламы. Четыре пути, по порядку. Галочки сохраняются в этом браузере.</p>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="prog" id="prog"></div>
+
+  <div class="goal"><b>Цель:</b> 10, 20, 30 живых людей, которые ждут следующий выпуск. Потом по сводке за 24 часа смотрим, где и какой ролик залетел, и делаем больше такого.</div>
+
+  <div class="step">
+    <div class="head"><div class="num">1</div><h2>TikTok</h2></div>
+    <p class="why">Единственная площадка, которая показывает ролики незнакомым людям даже при нуле подписчиков. Первые зрители, скорее всего, придут отсюда.</p>
+    <h3>ШАГИ</h3>
+    <label><input type="checkbox" data-k="tt1"><span>Завести 2 аккаунта с телефона: русский и английский. Имена как в Instagram: singularity_ru и singularity_news <em class="who art">Артур</em></span></label>
+    <label><input type="checkbox" data-k="tt2"><span>Аватар и описание как в Instagram <em class="who art">Артур</em></span></label>
+    <label><input type="checkbox" data-k="tt3"><span>3-5 дней полистать ленту и полайкать ролики про космос, ИИ и роботов, чтобы TikTok понял, кому нас показывать <em class="who art">Артур</em></span></label>
+    <label><input type="checkbox" data-k="tt4"><span>Открыть TikTok в Chrome шоу на Windows. Ты входишь в оба аккаунта через RustDesk, по QR-коду из телефона <em class="who me">Claude</em> <em class="who art">Артур</em></span></label>
+    <label><input type="checkbox" data-k="tt5"><span>Встроить в кнопку публикации: ролик сам уходит в оба TikTok, перед загрузкой сверка имени аккаунта <em class="who me">Claude</em></span></label>
+    <label><input type="checkbox" data-k="tt6"><span>Цифры TikTok добавить в сводку за 24 часа <em class="who me">Claude</em></span></label>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">2</div><h2>Reddit (английский)</h2></div>
+    <p class="why">Сообщество r/singularity: несколько миллионов человек, ровно про нашу тему, даже название совпадает. Рядом r/space и r/Futurology.</p>
+    <h3>ШАГИ</h3>
+    <label><input type="checkbox" data-k="rd1"><span>Завести аккаунт Reddit на почту шоу, войти в Chrome шоу на Windows <em class="who art">Артур</em></span></label>
+    <label><input type="checkbox" data-k="rd2"><span>Прочитать правила каждого сообщества: что можно, сколько раз в неделю, нужен ли опыт аккаунта <em class="who me">Claude</em></span></label>
+    <label><input type="checkbox" data-k="rd3"><span>Первая неделя: несколько живых комментариев в обсуждениях, чтобы аккаунт не выглядел новым ботом <em class="who me">Claude</em></span></label>
+    <label><input type="checkbox" data-k="rd4"><span>Потом 1 лучший английский ролик в день, самим видео, а не ссылкой. Заголовок пишет и публикует Claude <em class="who me">Claude</em></span></label>
+    <label><input type="checkbox" data-k="rd5"><span>Цифры Reddit (просмотры, голоса, комментарии) в сводку за 24 часа <em class="who me">Claude</em></span></label>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">3</div><h2>Threads: Нова и Ада в чужих обсуждениях</h2></div>
+    <p class="why">Ответы под популярными постами про ИИ и космос видят тысячи людей. Подписки в Threads идут в основном оттуда.</p>
+    <h3>ШАГИ</h3>
+    <label><input type="checkbox" data-k="th1"><span>Переподключить оба профиля Threads с новыми правами: статистика и ответы. Вход в Instagram через RustDesk, около 10 минут <em class="who art">Артур</em> <em class="who me">Claude</em></span></label>
+    <label><input type="checkbox" data-k="th2"><span>Каждый день находить 5 свежих популярных постов про ИИ, роботов и космос <em class="who me">Claude</em></span></label>
+    <label><input type="checkbox" data-k="th3"><span>Нова или Ада пишут живой ответ по делу и с юмором (Opus, максимум). Ты видишь карточку в @PublishLetoBot и жмёшь «Отправить» <em class="who me">Claude</em> <em class="who art">Артур</em></span></label>
+    <label><input type="checkbox" data-k="th4"><span>Через неделю посмотреть, какие ответы привели подписчиков, и делать больше таких <em class="who me">Claude</em></span></label>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">4</div><h2>Близкие</h2></div>
+    <p class="why">Первые 10 человек, которые досмотрели и переслали, дают алгоритму сигнал, что ролик интересный. На старте это заметно помогает.</p>
+    <h3>ШАГИ</h3>
+    <label><input type="checkbox" data-k="bl1"><span>Claude пишет короткое сообщение «запустил шоу, глянь» в твоём стиле, русское и английское <em class="who me">Claude</em></span></label>
+    <label><input type="checkbox" data-k="bl2"><span>Разослать близким и друзьям ссылки на русский и английский Instagram и YouTube <em class="who art">Артур</em></span></label>
+    <label><input type="checkbox" data-k="bl3"><span>Выложить первый ролик в свои личные соцсети и сторис <em class="who art">Артур</em></span></label>
+    <label><input type="checkbox" data-k="bl4"><span>Попросить: досмотреть до конца, подписаться и написать комментарий. Нова и Ада ответят каждому <em class="who art">Артур</em></span></label>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">✓</div><h2>Уже работает</h2></div>
+    <label><input type="checkbox" checked disabled><span>Одна кнопка публикует везде: Instagram, сторис, Threads, YouTube (русский и английский), Telegram-канал <em class="who done">готово</em></span></label>
+    <label><input type="checkbox" checked disabled><span>Сводка за 24 часа по всем площадкам в @claude_leto_bot, лучшая площадка и 🔥 у роликов, которые выстрелили <em class="who done">готово</em></span></label>
+    <label><input type="checkbox" checked disabled><span>Нова и Ада отвечают на комментарии в Instagram, карточки в @PublishLetoBot, уходит только после «Отправить» <em class="who done">готово</em></span></label>
+  </div>
+
+  <p class="note">Обновлено 28.12.2026. Реклама и совместный пиар отложены: сначала первые зрители.</p>
+</div>
+<script>
+  const boxes = [...document.querySelectorAll('input[data-k]')];
+  const save = JSON.parse(localStorage.getItem('sg_plan') || '{}');
+  boxes.forEach(b => { b.checked = !!save[b.dataset.k]; b.addEventListener('change', () => { save[b.dataset.k] = b.checked; localStorage.setItem('sg_plan', JSON.stringify(save)); upd(); }); });
+  function upd() { const n = boxes.filter(b => b.checked).length; document.getElementById('fill').style.width = (100 * n / boxes.length) + '%';
+    document.getElementById('prog').textContent = `Сделано ${n} из ${boxes.length} шагов`; }
+  upd();
+</script>
+</body>
+</html>
