@@ -80,6 +80,8 @@ function state(r){
   if(pubd)return{g:'pub',big:'Выложен',sub:[B.ru&&'RU: '+B.ru.txt,B.en&&'EN: '+B.en.txt].filter(Boolean).join(' · '),cur:0};
   if(!ru.file||ru.qc!=='прошёл')return{g:'claude',big:ru.qc==='правка'?'Правлю русский':'Монтаж и проверка',sub:ru.qc_txt||'',nx:'Пройдёт проверку, попадёт к тебе',cur:0};
   if(!ruOk)return{g:'me',big:'Русский готов: посмотри',sub:ru.qc_txt||'',nx:'<b>Твой шаг:</b> одобрить или забраковать',cur:1};
+  if(a.pub_ru)return{g:'ready',big:'В плане: выйдет сам',sub:(B.ru?'RU: '+B.ru.txt:'RU кладу в бот')+' · '+(B.en?'EN: '+B.en.txt:'EN выйдет следом за русским')+' · нажато '+dt(a.pub_ru.at),nx:'Время ставит бот: около 12:00, 17:00 или 22:00 по Бали',cur:0};
+  if(en.file&&en.qc==='прошёл')return{g:'me',big:'Готов: посмотри обе версии',sub:en.qc_txt||'',nx:'<b>Твой шаг:</b> «Готов к публикации», и ролик сам встанет в план',cur:3};
   if(!en.file||en.qc!=='прошёл')return{g:'claude',big:en.qc==='правка'?'Правлю английский':'Перевожу на английский',sub:en.qc_txt||'Русский одобрен '+(a.ok_ru?dt(a.ok_ru.at):''),nx:'Перевод проверяют 4 проверщика и американский ведущий',cur:0};
   if(!enOk)return{g:'me',big:'Английский готов: проверь перевод',sub:en.qc_txt||'',nx:'<b>Твой шаг:</b> перевод ок, отправить в бот',cur:2};
   return{g:'ready',big:'Готов к публикации',sub:(B.ru?'RU: '+B.ru.txt:'RU отправляю в бот')+' · '+(B.en?'EN: '+B.en.txt:'EN отправляю в бот'+(a.ok_en?' (нажато '+dt(a.ok_en.at)+')':'')),nx:'Время выхода ставишь кнопкой в боте',cur:3};
@@ -88,13 +90,13 @@ function card(r){
   const ru=r.ru,en=r.en,q=(o)=>o.qc?`<p class="q ${o.qc==='прошёл'?'ok':'wip'}">${o.qc==='прошёл'?'✓ проверка пройдена':'⏳ '+esc(o.qc)}${o.ver?' · '+esc(o.ver):''}</p>`:'';
   const b1=ru.file?vid(ru.file)+q(ru)+`<p class="mt">${esc(ru.qc_txt||'')}</p>`+capb(ru.cap):`<div class="pust">${esc(ru.qc_txt||'Монтаж')}</div>`;
   const b2=en.file?vid(en.file)+q(en)+(en.rounds?`<p class="mt">Перевод, серьёзных замечаний по раундам: <b>${esc(en.rounds)}</b></p>`:'')+(en.p5?`<p class="mt">Живость речи: <b>${esc(en.p5)}</b></p>`:'')+(en.qc_txt?`<p class="mt">${esc(en.qc_txt)}</p>`:'')+capb(en.cap):`<div class="pust">${esc(en.qc_txt||'Появится после одобрения русского')}</div>`;
-  const b3=`<div class="pubs"></div><p class="mt">Instagram: RU @singularity_ru, EN @singularity_news. Сверяю с ботом каждые 5 минут.</p>`;
+  const b3=`<div class="pubs"></div><p class="mt">Instagram: RU @singularity_ru, EN @singularity_news. После кнопки ролик сам встаёт в план (около 12:00, 17:00 или 22:00 по Бали), английская выходит следом за русской.</p>`;
   const bt=(n,act,label)=>`<div class="bt">${act?`<button class="ok" data-act="${act}">${label}</button>`:''}<button class="no" data-act="brak" data-etap="${n}">Забраковать</button></div>`;
   const el=document.createElement('article');el.className='row';el.dataset.id=r.id;
   el.innerHTML=`<header><span class="id">${esc(r.id)}</span><h3>${esc(r.title)}</h3><span>Выпуск ${esc(r.vyp)}</span></header>
   <div class="bls"><section class="bl" data-b="1"><h4><b>1</b>Русский</h4>${b1}${bt(1,'ok_ru','Одобряю, переводить на английский')}</section>
   <section class="bl" data-b="2"><h4><b>2</b>Английский</h4>${b2}${bt(2,'ok_en','Перевод ок, отправить в бот')}</section>
-  <section class="bl" data-b="3"><h4><b>3</b>Публикация</h4>${b3}</section>
+  <section class="bl" data-b="3"><h4><b>3</b>Публикация</h4>${b3}${bt(3,'pub_ru','Готов к публикации, в план')}</section>
   <aside class="stat"><div class="big"></div><div class="sub"></div><div class="nx"></div><button class="undo" hidden>Отменить брак</button></aside></div>`;
   el.querySelectorAll('.bt button').forEach(b=>b.onclick=()=>act(el,r,b));
   el.querySelectorAll('.cap').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
@@ -106,8 +108,8 @@ const box=document.getElementById('rows');const EL=DATA.roliki.map(r=>{const e=c
 function paint(el){const r=el._r,s=state(r),st=el.querySelector('.stat'),a=AK[r.id]||{};el._s=s;st.dataset.g=s.g;el.querySelector('.pubs').innerHTML=pubhtml(r);
   st.querySelector('.big').textContent=s.big;st.querySelector('.sub').textContent=s.sub||'';st.querySelector('.nx').innerHTML=s.nx||'';st.querySelector('.undo').hidden=!s.undo;
   el.querySelectorAll('.bl').forEach(b=>{const n=+b.dataset.b;b.classList.toggle('cur',n===s.cur);
-    const ok=(n===1&&(r.ru.ok||a.ok_ru))||(n===2&&(r.en.ok||a.ok_en))||(n===3&&(r.pub.ru||r.pub.en));b.classList.toggle('done',!!ok);
-    const y=b.querySelector('.yes');if(ok&&!y&&n<3)b.querySelector('.bt').insertAdjacentHTML('afterbegin','<div class="yes">✓ '+(n===1?'Русский одобрен':'Перевод одобрен')+'</div>');});}
+    const ok=(n===1&&(r.ru.ok||a.ok_ru||a.pub_ru))||(n===2&&(r.en.ok||a.ok_en||a.pub_ru))||(n===3&&(r.pub.ru||r.pub.en||a.pub_ru));b.classList.toggle('done',!!ok);
+    const y=b.querySelector('.yes');if(ok&&!y)b.querySelector('.bt').insertAdjacentHTML('afterbegin','<div class="yes">✓ '+(n===1?'Русский одобрен':n===2?'Перевод одобрен':'Отправлен в план')+'</div>');});}
 const FIL={me:s=>s.g==='me',claude:s=>s.g==='claude',ready:s=>s.g==='ready',pub:s=>s.g==='pub',all:s=>s.g!=='brak',brak:s=>!!s.brak};
 function draw(){EL.forEach(paint);
   EL.sort((x,y)=>RANK[x._s.g]-RANK[y._s.g]||y._r.vyp-x._r.vyp).forEach(e=>box.appendChild(e));
